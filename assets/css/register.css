@@ -1,0 +1,33 @@
+/* Register page custom hover effects with color theme */
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: #007c91 !important;
+  border-color: #007c91 !important;
+  color: #fff !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background: #00bcd4 !important;
+  border-color: #00bcd4 !important;
+  color: #fff !important;
+}
+
+.footer-link:hover {
+  color: #00bcd4 !important;
+}
+
+.footer-icon:hover {
+  color: #007c91 !important;
+}
+
+input.form-control:focus {
+  border-color: #00bcd4;
+  box-shadow: 0 0 0 0.2rem rgba(0,188,212,.15);
+}
+
+.card:hover {
+  box-shadow: 0 0.5rem 2rem rgba(0,124,145,0.10);
+  border-color: #00bcd4;
+}

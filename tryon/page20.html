@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#473068" />
+<title>Try-On</title>
+<link rel="shortcut icon" href="../assets/imag/logo-removebg-preview.png" type="image/x-icon">
+<link href="../assets/css/style.css" rel="stylesheet">
+<link href="../assets/css/dark-mode.css" rel="stylesheet">
+<link href="../assets/css/tryon.css" rel="stylesheet">
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm" id="mainNav">
+  <div class="container">
+    <!-- Logo left -->
+    <a class="navbar-brand me-lg-3 order-0 order-lg-0 d-flex align-items-center gap-2" href="../index.html" style="color:white">
+      <img src="../assets/imag/People_Bag_Online_Shop_Logo__2_-removebg-preview.png" width="28" height="28" alt="logo" style="color: white;">
+    
+      <!-- <img src="https://api.iconify.design/ph/coat-hanger-fill.svg?color=%23473068" width="28" height="28" alt="logo"> -->
+      <span class="fw-bold">DRAPE ME.AI</span>
+    </a>
+    <!-- Toggler -->
+    <button class="navbar-toggler ms-3" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <!-- Menu + Links -->
+    <div class="collapse navbar-collapse order-2 order-lg-1" id="navMenu">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="../about.html">About Us</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+          <ul class="dropdown-menu shadow-sm">
+            <li><a class="dropdown-item" href="../shop-men.html">Men</a></li>
+            <li><a class="dropdown-item" href="../shop-women.html">Women</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="../contact.html">Contact Us</a></li>
+        
+      </ul>
+    </div>
+    <!-- Right icons -->
+    <div class="d-flex align-items-center gap-3 order-1 order-lg-2">
+      <!-- Login icon (hidden when logged in) -->
+      <a href="../login.html" class="text-decoration-none nav-icon" title="Login" id="loginNavIcon">
+        <i class="bi bi-person-circle fs-4"></i>
+      </a>
+      <!-- User dropdown (shown when logged in) -->
+      <div class="dropdown d-none" id="userDropdown">
+        <a class="d-flex align-items-center text-decoration-none nav-icon dropdown-toggle" href="#" id="userDropdownToggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <span class="user-initial-circle bg-primary text-white fw-bold me-2" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.1rem;"></span>
+          <span class="user-name fw-semibold"></span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="userDropdownToggle">
+          <li><button class="dropdown-item" id="logoutBtn" type="button">Logout</button></li>
+        </ul>
+      </div>
+      <a href="../cart.html" class="text-decoration-none nav-icon position-relative" title="Cart">
+        <i class="bi bi-cart3 fs-4"></i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary-subtle text-primary cart-count-badge">0</span>
+      </a>
+      <button class="btn btn-outline-primary btn-sm ms-2 theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="bi bi-moon-stars" id="themeIcon"></i>
+      </button>
+      <!-- Sound toggle button -->
+      <button class="btn btn-outline-secondary btn-sm ms-2" id="soundToggle" aria-label="Toggle sound">
+        <i class="bi bi-volume-up" id="soundIcon"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+<section class="container py-5">
+  <div class="row align-items-center g-4">
+    <div class="col-12 text-center">
+      <div id="container" data-aos="fade-up">
+    <h1 class="vh">Virtual Outfit Try-On <br>Women</h1>
+
+  <!-- 🔘 Controls -->
+  <div class="controls" data-aos="fade-up">
+    <button onclick="startCamera()">📸 Tryon Outfit </button>
+    <button onclick="stopCamera()">📴 Exit</button>
+  </div>
+
+  <!-- 🎥 Video and Canvas Overlay -->
+  <div class="video-wrapper" data-aos="fade-up">
+    <video id="video" autoplay muted playsinline></video>
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- 👗 Outfit Selection -->
+  <div class="outfits" data-aos="fade-up">
+    <h3>Select Outfit:</h3>
+    <!-- Place your outfit PNGs in the outfits/ folder -->
+    <img src="../assets/tryon images/9-removebg-preview.png" onclick="setOutfit(this.src)" />
+    
+  </div>
+
+  <!-- 📦 TensorFlow + MoveNet Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose"></script>
+
+</div>
+    </div>
+  </div>
+</section>
+<footer class="mt-5 pt-5 pb-4  border-top">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold">Drape Me.AI</h5>
+        <p class="small">Where fashion meets technology. Try-on looks, shop styles, and level up your wardrobe with AI.</p>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold">Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="../index.html" class="footer-link">Home</a></li>
+          <li><a href="../about.html" class="footer-link">About Us</a></li>
+          <li><a href="../shop-men.html" class="footer-link">Shop (Men)</a></li>
+          <li><a href="../shop-women.html" class="footer-link">Shop (Women)</a></li>
+          <li><a href="../login.html" class="footer-link">Login</a></li>
+          <li><a href="../feedback.html" class="footer-link">Feedback</a></li>
+          <li><a href="../contact.html" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <h6 class="fw-semibold">Contact</h6>
+        <ul class="list-unstyled small">
+          <li>Email: support@drapeme.ai</li>
+          <li>Phone: +92 300 1234567</li>
+        </ul>
+       <div class="d-flex gap-3 mt-2">
+          <a href="https://www.facebook.com/" class="footer-icon" target="_blank"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/accounts/login/?hl=en" target="_blank" class="footer-icon"><i class="bi bi-instagram"></i></a>
+          <a href="https://x.com/login" class="footer-icon" target="_blank"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.youtube.com/" class="footer-icon" target="_blank"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+            <div class="col-md-3">
+        <h6 class="fw-semibold mb-2">Newsletter</h6>
+        <form class="d-flex mb-2 w-100 justify-content-end" style="max-width:260px;">
+          <input type="email" class="form-control form-control-sm me-2" placeholder="Your email" style="background:rgba(225, 224, 224, 0.85);color:#222;">
+          <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+        </form>
+        <p class="small text-end mb-0">Get updates, offers, and style tips in your inbox.</p>
+      </div>
+    </div>
+    <hr class="my-4" />
+    <p class="text-center small mb-0">&copy; <span id="yearNow"></span> Drape Me.AI — All rights reserved.</p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="../assets/js/script.js"></script>
+<script src="../assets/js/tryon.js"></script>
+<script src="../assets/js/chatbot.js"></script>
+<script src="../assets/js/user-session.js"></script>
+<script src="../assets/js/sound-effects.js"></script>
+
+</body>
+</html>

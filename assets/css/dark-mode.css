@@ -1,0 +1,186 @@
+/* Auto toggled via data-theme attribute on html */
+html[data-theme='dark']{
+  color-scheme: dark;
+}
+html[data-theme='dark'] body{
+  background:#1e1d20;
+  color:#eee;
+}
+html[data-theme='dark'] .navbar,
+html[data-theme='dark'] .card,
+html[data-theme='dark'] .flip-front,
+html[data-theme='dark'] .flip-back,
+html[data-theme='dark'] footer{ 
+  background: #585265 !important;
+}
+html[data-theme='dark'] .footer-link,
+html[data-theme='dark'] .nav-link,
+html[data-theme='dark'] .nav-icon{ color: #00bcd4; }
+html[data-theme='dark'] .footer-link:hover,
+html[data-theme='dark'] .nav-link:hover,
+html[data-theme='dark'] .nav-icon:hover{ color: #007c91; }
+
+/* Headings */
+html[data-theme='dark'] h1,
+html[data-theme='dark'] h2,
+html[data-theme='dark'] h3,
+html[data-theme='dark'] h4,
+html[data-theme='dark'] h5,
+html[data-theme='dark'] h6,
+html[data-theme='dark'] .section-title {
+  color: #fff !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* General text */
+html[data-theme='dark'] p,
+html[data-theme='dark'] span,
+html[data-theme='dark'] label,
+html[data-theme='dark'] li,
+html[data-theme='dark'] td,
+html[data-theme='dark'] th,
+html[data-theme='dark'] .small,
+html[data-theme='dark'] .fw-semibold,
+html[data-theme='dark'] .fw-bold {
+  color: #e0e0e0 !important;
+}
+
+/* Table and card backgrounds */
+html[data-theme='dark'] table,
+html[data-theme='dark'] .table,
+html[data-theme='dark'] .card,
+html[data-theme='dark'] .card-body,
+html[data-theme='dark'] .card-header {
+  background: #2d2936 !important;
+  color: #eee !important;
+}
+
+/* Table borders */
+html[data-theme='dark'] table,
+html[data-theme='dark'] .table {
+  border-color: #444 !important;
+}
+html[data-theme='dark'] th, html[data-theme='dark'] td {
+  border-color: #444 !important;
+}
+
+/* Highlight/hover effects */
+html[data-theme='dark'] .hover-lift:hover,
+html[data-theme='dark'] tr:hover,
+html[data-theme='dark'] .dropdown-menu .dropdown-item:hover,
+html[data-theme='dark'] .footer-link:hover,
+html[data-theme='dark'] .nav-link:hover {
+  background: #007c91 !important;
+  color: #00bcd4 !important;
+}
+
+/* Dropdown menu */
+html[data-theme='dark'] .dropdown-menu {
+  background: #2d2936 !important;
+  color: #eee !important;
+  border-color: #444 !important;
+}
+html[data-theme='dark'] .dropdown-item {
+  color: #eee !important;
+}
+
+/* Buttons */
+html[data-theme='dark'] .btn-primary,
+html[data-theme='dark'] .btn-outline-primary {
+  --bs-btn-bg: #00bcd4;
+  --bs-btn-border-color: #00bcd4;
+  --bs-btn-hover-bg: #007c91;
+  --bs-btn-hover-border-color: #007c91;
+  color: #fff !important;
+}
+html[data-theme='dark'] .btn-primary:hover,
+html[data-theme='dark'] .btn-primary:focus {
+  background: #007c91 !important;
+  border-color: #007c91 !important;
+  color: #fff !important;
+}
+html[data-theme='dark'] .btn-outline-primary:hover,
+html[data-theme='dark'] .btn-outline-primary:focus {
+  background: #00bcd4 !important;
+  border-color: #00bcd4 !important;
+  color: #fff !important;
+}
+
+/* Footer icons */
+html[data-theme='dark'] .footer-icon {
+  color: #00bcd4 !important;
+}
+html[data-theme='dark'] .footer-icon:hover {
+  color: #007c91 !important;
+}
+
+/* Cart badge */
+html[data-theme='dark'] .cart-count-badge {
+  background: #00bcd4 !important;
+  color: #fff !important;
+}
+
+/* Inputs */
+html[data-theme='dark'] input,
+html[data-theme='dark'] textarea,
+html[data-theme='dark'] select {
+  background: #23202a !important;
+  color: #eee !important;
+  border-color: #444 !important;
+}
+html[data-theme='dark'] input.form-control:focus,
+html[data-theme='dark'] textarea.form-control:focus,
+html[data-theme='dark'] select.form-control:focus {
+  border-color: #00bcd4;
+  box-shadow: 0 0 0 0.2rem rgba(0,188,212,.10);
+}
+
+/* Card hover effect */
+html[data-theme='dark'] .card:hover {
+  box-shadow: 0 0.5rem 2rem rgba(0,124,145,0.10);
+  border-color: #00bcd4;
+}
+
+/* Cart table dark mode refinements */
+html[data-theme='dark'] .table,
+html[data-theme='dark'] table {
+  background: #23202a !important;
+  color: #fff !important;
+}
+html[data-theme='dark'] .table th,
+html[data-theme='dark'] .table td,
+html[data-theme='dark'] table th,
+html[data-theme='dark'] table td {
+  color: #fff !important;
+  border-color: #444 !important;
+  background: transparent !important;
+}
+html[data-theme='dark'] .table thead th,
+html[data-theme='dark'] table thead th {
+  background: #29263a !important;
+  color: #00bcd4 !important;
+}
+html[data-theme='dark'] .table-striped > tbody > tr:nth-of-type(odd) {
+  background: #28243a !important;
+}
+html[data-theme='dark'] .table-striped > tbody > tr:nth-of-type(even) {
+  background: #23202a !important;
+}
+html[data-theme='dark'] .btn,
+html[data-theme='dark'] .btn-primary,
+html[data-theme='dark'] .btn-outline-primary {
+  color: #fff !important;
+  background: #00bcd4 !important;
+  border-color: #00bcd4 !important;
+}
+html[data-theme='dark'] .btn:hover,
+html[data-theme='dark'] .btn-primary:hover,
+html[data-theme='dark'] .btn-outline-primary:hover {
+  background: #007c91 !important;
+  border-color: #007c91 !important;
+  color: #fff !important;
+}
+html[data-theme='dark'] .cart-count-badge {
+  background: #00bcd4 !important;
+  color: #fff !important;
+}
